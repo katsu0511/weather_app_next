@@ -1,6 +1,6 @@
 'use client';
 
-// import Image from "next/image";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import appid from '../appid.txt';
 import cities from '../city.json';
@@ -110,7 +110,7 @@ export default function Weather({cityProps, languageProps, defaultInfoProps}: We
       </select>
       <h1>{data?.name}</h1>
       <figure>
-        <img src={`https://openweathermap.org/img/wn/${data?.weather?.[0]?.icon}.png`} alt={data?.weather?.[0]?.main} />
+        <Image src={`https://openweathermap.org/img/wn/${data?.weather?.[0]?.icon}.png`} alt={data?.weather?.[0]?.main} width={75} height={75} />
         <p>{data?.weather?.[0]?.description}</p>
         <p>Temperature: {data?.main?.temp}°</p>
         <p>Feels like: {data?.main?.feels_like}°</p>

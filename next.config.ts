@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
     });
     return config;
   },
+  images: {
+    remotePatterns: [new URL('https://openweathermap.org/img/wn/**.png')],
+  },
 };
 
 export default nextConfig;
