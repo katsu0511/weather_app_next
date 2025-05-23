@@ -77,13 +77,11 @@ export default function Weather({cityProps, languageProps, defaultInfoProps}: We
   const cityChange = () => {
     const citySelect = document.getElementById('city_select') as HTMLSelectElement;
     setCity(citySelect.value);
-    alert('city changed');
   }
 
   const languageChange = () => {
     const langSelect = document.getElementById('lang_select') as HTMLSelectElement;
     setLanguage(langSelect.value);
-    alert('language changed');
   }
 
   useEffect(() => {
