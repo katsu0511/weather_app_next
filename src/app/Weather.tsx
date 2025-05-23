@@ -7,11 +7,6 @@ import cities from '../city.json';
 import languages from '../language.json';
 import './Weather.css';
 
-const getAppid = async (): Promise<string> => {
-  const data = await fetch(appid);
-  return data.text();
-};
-
 type WeatherProps = {
   cityProps: string,
   languageProps: string,
@@ -62,11 +57,9 @@ export default function Weather({cityProps, languageProps, defaultInfoProps}: We
   const [data, setData] = useState<WeatherType>(defaultInfoProps);
 
   const fetchWeather = async () => {
-    const appid = await getAppid();
     const longitude = getCoordinate().lon;
     const latitude = getCoordinate().lat;
     const url = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&lang=${language}&units=metric&appid=${appid}`;
-    console.log(url);
     const res = await fetch(url);
     if (res.ok){ return res.json(); }
     throw new Error(res.statusText);
