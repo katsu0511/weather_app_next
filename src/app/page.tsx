@@ -29,9 +29,11 @@ export const dynamic  = 'force-dynamic';
 export default async function Home() {
   return (
     <React.StrictMode>
-      <div className="display">
-        <Weather {...weatherProps} />
-      </div>
+      <main>
+        <div className="inner">
+          <Weather {...weatherProps} />
+        </div>
+      </main>
     </React.StrictMode>
   );
 }

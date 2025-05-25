@@ -21,8 +21,12 @@ export default function RootLayout({ children }: Readonly<{children: React.React
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <h1>Weather App</h1>
-        <div className="main">
+        <div className="wrap">
+          <header>
+            <div className="inner">
+              <h1>Weather App</h1>
+            </div>
+          </header>
           {children}
         </div>
       </body>

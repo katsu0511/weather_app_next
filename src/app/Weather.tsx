@@ -92,30 +92,36 @@ export default function Weather({cityProps, languageProps, defaultInfoProps}: We
 
   return (
     <div className="weather">
-      <select id="city_select" onChange={cityChange}>
-        {
-          cities.map((city) => (
-            <option value={city.name} key={city.name}>{city.name}</option>
-          ))
-        }
-      </select>
-      <select id="lang_select" onChange={languageChange}>
-        {
-          languages.map((language) => (
-            <option value={language.abbr} key={language.abbr}>{language.lang}</option>
-          ))
-        }
-      </select>
-      <h1>{data?.name}</h1>
+      <div className="selects">
+        <select id="city_select" onChange={cityChange} suppressHydrationWarning>
+          {
+            cities.map((city) => (
+              <option value={city.name} key={city.name}>{city.name}</option>
+            ))
+          }
+        </select>
+        <select id="lang_select" onChange={languageChange} suppressHydrationWarning>
+          {
+            languages.map((language) => (
+              <option value={language.abbr} key={language.abbr}>{language.lang}</option>
+            ))
+          }
+        </select>
+      </div>
+      <h2>{data?.name}</h2>
       <figure>
-        <Image src={`https://openweathermap.org/img/wn/${data?.weather?.[0]?.icon}.png`} alt={data?.weather?.[0]?.main} width={75} height={75} />
-        <p>{data?.weather?.[0]?.description}</p>
-        <p>Temperature: {data?.main?.temp}°</p>
-        <p>Feels like: {data?.main?.feels_like}°</p>
-        <p>Pressure: {data?.main?.pressure} hPa</p>
-        <p>Humidity: {data?.main?.humidity} %</p>
-        <p>Wind speed: {data?.wind.speed} m/s</p>
-        <p>Min: {data?.main?.temp_min}° ~ Max: {data?.main?.temp_max}°</p>
+        {
+          data?.weather?.[0]?.icon &&
+          <Image src={`https://openweathermap.org/img/wn/${data?.weather?.[0]?.icon}.png`} alt={data?.weather?.[0]?.main} width={75} height={75} />
+        }
+        <p className="weather_data">{data?.weather?.[0]?.description}</p>
+        <p className="other_data"><span>Temperature:</span> {data?.main?.temp}°</p>
+        <p className="other_data"><span>Feels like:</span> {data?.main?.feels_like}°</p>
+        <p className="other_data"><span>Pressure:</span> {data?.main?.pressure} hPa</p>
+        <p className="other_data"><span>Humidity:</span> {data?.main?.humidity} %</p>
+        <p className="other_data"><span>Wind speed:</span> {data?.wind.speed} m/s</p>
+        <p className="other_data"><span>Max:</span> {data?.main?.temp_max}°</p>
+        <p className="other_data"><span>Min:</span> {data?.main?.temp_min}°</p>
       </figure>
     </div>
   );
